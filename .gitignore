@@ -1,0 +1,25 @@
+# Compiled simulation outputs
+*.vcd
+*.log
+home_tb
+
+# Vivado / Xilinx generated directories & files
+.Xil/
+xsim.dir/
+*.jou
+*.pb
+*.wdb
+*.str
+webtalk*
+vivado*
+xvlog*
+xelab*
+
+# Yosys / Nextpnr output artifacts
+# Keep build/.gitkeep but ignore other files in build/
+build/*
+!build/.gitkeep
+
+# OS specific files
+.DS_Store
+Thumbs.db

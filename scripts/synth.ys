@@ -1,0 +1,42 @@
+# =============================================================================
+# synth.ys -- Yosys Synthesis Script
+# Smart Home Automation Controller on FPGA
+# Author: Student
+# Date: 2026-06-20
+# Usage: yosys scripts/synth.ys
+# =============================================================================
+
+# Read all RTL source files
+read_verilog rtl/clk_en.v
+read_verilog rtl/debounce.v
+read_verilog rtl/pwm8.v
+read_verilog rtl/scenes.v
+read_verilog rtl/uart_rx.v
+read_verilog rtl/proto.v
+read_verilog rtl/ctrl_fsm.v
+read_verilog rtl/top.v
+
+# Check hierarchy and set top module
+hierarchy -check -top top
+
+# Elaborate processes (convert always/initial blocks)
+proc
+
+# Optimization passes
+opt
+opt_clean
+opt_expr
+
+# Xilinx-specific synthesis targeting 7-series (Nexys A7 = Artix-7)
+# -flatten: flatten hierarchy for area optimization
+# -top: specify top module
+synth_xilinx -flatten -top top
+
+# Print resource utilization statistics
+stat
+
+# Write synthesized netlist as JSON (for nextpnr or inspection)
+write_json build/home.json
+
+# Write synthesized Verilog (for review / simulation)
+write_verilog build/home_synth.v
